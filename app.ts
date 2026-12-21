@@ -15,6 +15,7 @@ const parsed = z
   .object({
     BOT_TOKEN: z.string().min(1),
     ADMIN_ID: z.coerce.number().int().positive(),
+    DEFAULT_WELCOME:z.string().default("سلام دوست من 👋\nپشتیبانی در اسرع وقت جواب می‌ده."),
     DB_FILE: z.string().default("bot.db"),
     API_ROOT: z.string().default("https://api.telegram.org"),
   })
@@ -24,23 +25,7 @@ if (!parsed.success) {
   console.error("❌ BOT_TOKEN و ADMIN_ID را در فایل .env تنظیم کنید.");
   process.exit(1);
 }
-const { BOT_TOKEN, ADMIN_ID, DB_FILE, API_ROOT } = parsed.data;
-
-const DEFAULT_WELCOME = `سلام دوست من 👋
-به ربات درخواست کتاب «کتاب باز» خوش اومدی 📚
-
-برای ثبت درخواست، همین‌جا این‌ها رو بفرست:
-▫️ اسم کتاب انگلیسی
-▫️ اسم نویسنده
-▫️ فایل یا لینک کتاب (اگه داری و فرمت Epub باشه بهتر)
-
-🤍 ترجمه به دو روش انجام میشه:
-🔹 رایگان: کتاب توی صف قرار می‌گیره و به‌مرور ترجمه میشه.
-🔹 سریع: کمتر از ۱ روز، هر جلد ۵۰ تومان.
-
-📩 ارتباط برای ترجمه‌ی سریع: @msdww
-
-منتظر درخواستت هستیم 🌱`;
+const { BOT_TOKEN, ADMIN_ID, DB_FILE, API_ROOT , DEFAULT_WELCOME } = parsed.data;
 
 const FLOOD_LIMIT = 20; // حداکثر پیام هر کاربر در دقیقه
 
